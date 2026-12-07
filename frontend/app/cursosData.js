@@ -1,5 +1,16 @@
-import { title } from "process";
-import { deserialize } from "v8";
+// import { title } from "process";
+// import { deserialize } from "v8";
+export const combosTematicos = [];
+export const superPackEmprendedor = {
+  id: 'super-pack-emprendedor',
+  titulo: 'Súper Pack Emprendedor',
+  descripcion: 'Acceso completo a los packs y cursos disponibles.',
+  categorias: ['educacion-financiera'],
+  subcategoria: 'educacion-financiera',
+  precio: 0,
+  badge: 'Pack Completo',
+  driveUrl: '',
+};
 
 export const categoriasConSubcategorias = [
   {id: 'educacion-financiera',
