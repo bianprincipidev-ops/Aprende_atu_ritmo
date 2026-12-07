@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { cursos, combosTematicos, superPackEmprendedor } from './cursosData';
 
 export default function Home() {
@@ -16,13 +17,18 @@ export default function Home() {
       {/* HEADER */}
       <header className="header-container">
         <div className="header-content">
-          <h1 className="header-logo">Aprende a tu ritmo</h1>
+          <button 
+            onClick={() => setCategoriaSeleccionada('todos')}
+            className="header-logo text-left hover:opacity-80 transition-opacity cursor-pointer bg-transparent border-none p-0"
+          >
+            Aprende a tu ritmo
+          </button>
           <nav className="header-nav">
             <a href="#catalogo" className="header-link">Cursos</a>
             <a href="#combos" className="header-link">Combos Temáticos</a>
             <a href="#super-pack" className="text-[#F97316] font-extrabold">Super Pack</a>
           </nav>
-          <button className="btn-primary">Ver Mis Cursos</button>
+          <Link href="/mis-cursos" className="btn-primary">Ver Mis Cursos</Link>
         </div>
       </header>
 
@@ -40,9 +46,9 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <span className="text-3xl font-extrabold text-[#F97316]">${superPackEmprendedor.precio} ARS</span>
-            <a href={superPackEmprendedor.linkCheckout} className="btn-primary text-lg px-8 py-3.5 shadow-xl">
+            <Link href={`/curso/${superPackEmprendedor.id}`} className="btn-primary text-lg px-8 py-3.5 shadow-xl">
               Obtener Super Pack Ahora
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -64,37 +70,43 @@ export default function Home() {
               onClick={() => setCategoriaSeleccionada('dinero-y-finanzas')}
               className={categoriaSeleccionada === 'dinero-y-finanzas' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
             >
-              Dinero y Finanzas
+              Educación Financiera y Negocios
             </button>
             <button 
               onClick={() => setCategoriaSeleccionada('ventas-marketing-exito-negocios')}
               className={categoriaSeleccionada === 'ventas-marketing-exito-negocios' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
             >
-              Ventas, Marketing y Negocios
+              Ventas, Marketing y Emprendimiento
             </button>
             <button 
               onClick={() => setCategoriaSeleccionada('habitos-y-productividad')}
               className={categoriaSeleccionada === 'habitos-y-productividad' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
             >
-              Hábitos y Productividad
+              Desarrollo Personal, Psicología y Hábitos
             </button>
             <button 
               onClick={() => setCategoriaSeleccionada('marketing-y-estrategia')}
               className={categoriaSeleccionada === 'marketing-y-estrategia' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
             >
-              Marketing y Estrategia
+              Libros, Filosofia y Lectura
             </button>
             <button 
               onClick={() => setCategoriaSeleccionada('trading-y-bolsa')}
               className={categoriaSeleccionada === 'trading-y-bolsa' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
             >
-              Trading y Bolsa
+              Educación, Cursos Especializados y Habilidades
             </button>
             <button 
               onClick={() => setCategoriaSeleccionada('bienestar-y-oficios')}
               className={categoriaSeleccionada === 'bienestar-y-oficios' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
             >
-              Bienestar y Oficios
+              Bienestar, Estética y Aromaterapia (Artesanías y Productos Caseros)
+            </button>
+            <button 
+              onClick={() => setCategoriaSeleccionada('bienestar-y-oficios')}
+              className={categoriaSeleccionada === 'bienestar-y-oficios' ? 'sidebar-item-active text-left' : 'sidebar-item text-left'}
+            >
+              Cocina, Recetas y Alimentacion Saludable
             </button>
           </div>
         </aside>
@@ -118,11 +130,11 @@ export default function Home() {
                   
                   <div className="course-footer mt-auto pt-4">
                     <span className="course-price text-xl">
-                      {curso.precio === 0 ? "GRATIS (Bono)" : `$${curso.precio}`}
+                      {curso.precio === 0 ? "GRATIS" : `$${curso.precio}`}
                     </span>
-                    <a href={curso.linkCheckout} className="btn-primary text-sm py-2 px-4">
-                      Comprar
-                    </a>
+                    <Link href={`/curso/${curso.id}`} className="btn-primary text-sm py-2 px-4">
+                      Ver Detalle
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -151,9 +163,9 @@ export default function Home() {
               </div>
               <div className="border-t pt-4 flex items-center justify-between">
                 <span className="text-xl font-extrabold text-[#1E3A8A]">${combo.precio}</span>
-                <a href={combo.linkCheckout} className="btn-secondary text-sm py-2 px-4">
-                  Ver Combo
-                </a>
+                <Link href={`/curso/${combo.id}`} className="btn-secondary text-sm py-2 px-4">
+                  Ver Detalle
+                </Link>
               </div>
             </div>
           ))}
