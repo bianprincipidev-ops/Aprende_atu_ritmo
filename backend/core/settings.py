@@ -134,3 +134,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "https://aprendeaturitmo.com.ar",
 ]
+
+# Mercado Pago Credenciales de Prueba
+MERCADOPAGO_PUBLIC_KEY = "APP_USR-6f79f981-678d-43ed-a332-469a6f743348"
+MERCADOPAGO_ACCESS_TOKEN = "APP_USR-5175193802909547-101317-a618fb8903d7c04180ce61de780a5b59-3763446830"
